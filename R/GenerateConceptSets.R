@@ -250,7 +250,8 @@ removeNonRelevantConcepts <- function(concepts, conditionPrompt, client, costTra
 #'                               (T1DM)'. This string is used as input for the LLM.
 #' @param clinicalDefinition Optionally prove a text blob with the definition and any other information about the
 #'                            phenotype.
-#' @param client                 An LLM client created using the `ellmer` package.
+#' @template Client
+#' @template CostTracker
 #' @param vocabConnectionDetails Connection details for a database server hosting the OHDSI Vocabulary. Should be
 #'                               created using the \link[DatabaseConnector]{createConnectionDetails} function in the
 #'                               `DatabaseConnector` package.
@@ -270,6 +271,7 @@ generateKeeperConceptSets <- function(
     phenotype,
     clinicalDefinition = NULL,
     client,
+    costTracker = createCostTracker(),
     vocabConnectionDetails,
     vocabDatabaseSchema
 ) {
@@ -277,13 +279,13 @@ generateKeeperConceptSets <- function(
   checkmate::assertCharacter(phenotype, min.chars = 1, len = 1, add = errorMessages)
   checkmate::assertCharacter(clinicalDefinition, len = 1, null.ok = TRUE, add = errorMessages)
   checkmate::assertR6(client, "Chat", add = errorMessages)
+  checkmate::assertClass(costTracker, "CostTracker", add = errorMessages)
   checkmate::assertClass(vocabConnectionDetails, "ConnectionDetails", add = errorMessages)
   checkmate::assertCharacter(vocabDatabaseSchema, min.chars = 1, add = errorMessages)
   checkmate::reportAssertions(errorMessages)
   
   startTime <- Sys.time()
-  costTracker <- new.env()
-  costTracker$amount <- 0
+  startCost <- costTracker$amount
   
   connection <- DatabaseConnector::connect(vocabConnectionDetails)
   on.exit(DatabaseConnector::disconnect(connection))
@@ -344,7 +346,7 @@ generateKeeperConceptSets <- function(
     " ",
     attr(delta, "units"),
     " and cost $",
-    round(costTracker$amount, 2)
+    round(costTracker$amount - startCost, 2)
   ))
   return(table)
 }

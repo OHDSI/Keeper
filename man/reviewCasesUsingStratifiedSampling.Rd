@@ -21,6 +21,7 @@ reviewCasesUsingStratifiedSampling(
   phenotypeName = NULL,
   clinicalDefinition = NULL,
   client,
+  costTracker = createCostTracker(),
   cacheFolder
 )
 }
@@ -67,6 +68,8 @@ specified concepts.}
 \item{clinicalDefinition}{An optional text description of the phenotype and any other relevant clinical information.}
 
 \item{client}{An LLM client created using the \code{ellmer} package.}
+
+\item{costTracker}{An object as created using \code{createCostTracker()} that keeps track of LLM costs.}
 
 \item{cacheFolder}{A folder where LLM responses and intermediate results are cached. If the process terminates, the
 cache can be used to resume the analysis.}

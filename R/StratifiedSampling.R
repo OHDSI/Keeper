@@ -34,7 +34,8 @@
 #' @param settings Prompt-creation settings as created using [createPromptSettings()].
 #' @param phenotypeName The name of the disease to use in the prompt. If `NULL`, the name in the Keeper input is used.
 #' @param clinicalDefinition An optional text description of the phenotype and any other relevant clinical information.
-#' @param client An LLM client created using the `ellmer` package.
+#' @template Client
+#' @template CostTracker
 #' @param cacheFolder A folder where LLM responses and intermediate results are cached. If the process terminates, the
 #'                    cache can be used to resume the analysis.
 #'                    
@@ -74,6 +75,7 @@ reviewCasesUsingStratifiedSampling <- function(connectionDetails = NULL,
                                                phenotypeName = NULL,
                                                clinicalDefinition = NULL,
                                                client,
+                                               costTracker = createCostTracker(),
                                                cacheFolder) {
   errorMessages <- checkmate::makeAssertCollection()
   checkmate::assertClass(connectionDetails, "ConnectionDetails", null.ok = TRUE, add = errorMessages)
@@ -98,8 +100,12 @@ reviewCasesUsingStratifiedSampling <- function(connectionDetails = NULL,
   checkmate::assertCharacter(phenotypeName, len = 1, null.ok = TRUE, add = errorMessages)
   checkmate::assertCharacter(clinicalDefinition, null.ok = TRUE, add = errorMessages)
   checkmate::assertR6(client, "Chat", add = errorMessages)
+  checkmate::assertClass(costTracker, "CostTracker", add = errorMessages)
   checkmate::assertCharacter(cacheFolder, add = errorMessages)
   checkmate::reportAssertions(collection = errorMessages)
+  
+  
+  startCost <- costTracker$amount
   
   # For testing: if we've already reviewed the full 10k, we just pull the annotations from those:
   cheatReviews <- getOption("cheatReviews", NULL)
@@ -187,6 +193,7 @@ reviewCasesUsingStratifiedSampling <- function(connectionDetails = NULL,
                                     phenotypeName = phenotypeName,
                                     clinicalDefinition = clinicalDefinition,
                                     client = client,
+                                    costTracker = costTracker,
                                     cacheFolder = file.path(cacheFolder, "phase_1"))
   } else {
     llmReviewsPhase1 <- cheatReviews |>
@@ -267,22 +274,22 @@ reviewCasesUsingStratifiedSampling <- function(connectionDetails = NULL,
                                       phenotypeName = phenotypeName,
                                       clinicalDefinition = clinicalDefinition,
                                       client = client,
+                                      costTracker = costTracker,
                                       cacheFolder = file.path(cacheFolder, "phase_2"))
     } else {
       llmReviewsPhase2 <- cheatReviews |>
         filter(.data$personId %in% sampledPersonsPhase2$personId)
     }
   }
-  cost <- attr(llmReviewsPhase1, "cost") + attr(llmReviewsPhase2, "cost")
   result <- list(
     llmReviews = bind_rows(
       llmReviewsPhase1,
       llmReviewsPhase2
     ) ,
     stratification = stratification,
-    cost = cost
+    cost = costTracker$amount - startCost
   )
-  message(sprintf("Total LLM cost across phase 1 and 2: $%0.2f", cost))
+  message(sprintf("Total LLM cost across phase 1 and 2: $%0.2f", costTracker$amount - startCost))
   return(result)
 }
 

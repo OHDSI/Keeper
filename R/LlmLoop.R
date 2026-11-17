@@ -24,7 +24,8 @@ CONTENT_FILTER <- "CONTENT_FILTER"
 #'                      be used.
 #' @param clinicalDefinition Optionally prove a text blob with the definition and any other information about the
 #'                            phenotype.
-#' @param client      An LLM client created using the `ellmer` package.
+#' @template Client
+#' @template CostTracker
 #' @param cacheFolder A folder where the LLM responses are cached. If the process terminates for some
 #'                    reason, it can pick up where it left off using the cache.
 #' @param skipOnContentFilter Skip a profile if it causes a content filter error? IF FALSE, will throw an error instead.
@@ -51,6 +52,7 @@ reviewCases <- function(keeper,
                         phenotypeName = NULL,
                         clinicalDefinition = NULL,
                         client,
+                        costTracker = createCostTracker(),
                         cacheFolder,
                         skipOnContentFilter = TRUE) {
   errorMessages <- checkmate::makeAssertCollection()
@@ -69,6 +71,7 @@ reviewCases <- function(keeper,
   checkmate::assertCharacter(phenotypeName, len = 1, null.ok = TRUE, add = errorMessages)
   checkmate::assertCharacter(clinicalDefinition, null.ok = TRUE, add = errorMessages)
   checkmate::assertR6(client, "Chat", add = errorMessages)
+  checkmate::assertClass(costTracker, "CostTracker", add = errorMessages)
   checkmate::assertCharacter(cacheFolder, add = errorMessages)
   checkmate::assertLogical(skipOnContentFilter, len = 1, add = errorMessages)
   checkmate::reportAssertions(collection = errorMessages)
@@ -81,8 +84,7 @@ reviewCases <- function(keeper,
   }
   
   startTime <- Sys.time()
-  costTracker <- new.env()
-  costTracker$amount <- 0
+  startCost <- costTracker$amount
   
   maxRetries <- 5
   
@@ -227,7 +229,7 @@ reviewCases <- function(keeper,
     " ",
     attr(delta, "units"),
     " and cost $",
-    round(costTracker$amount, 2)
+    round(costTracker$amount - startCost, 2)
   ))
   attr(results, "cost") <- costTracker$amount
   return(bind_rows(results))

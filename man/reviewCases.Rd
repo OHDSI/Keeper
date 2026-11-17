@@ -10,6 +10,7 @@ reviewCases(
   phenotypeName = NULL,
   clinicalDefinition = NULL,
   client,
+  costTracker = createCostTracker(),
   cacheFolder,
   skipOnContentFilter = TRUE
 )
@@ -26,6 +27,8 @@ be used.}
 phenotype.}
 
 \item{client}{An LLM client created using the \code{ellmer} package.}
+
+\item{costTracker}{An object as created using \code{createCostTracker()} that keeps track of LLM costs.}
 
 \item{cacheFolder}{A folder where the LLM responses are cached. If the process terminates for some
 reason, it can pick up where it left off using the cache.}

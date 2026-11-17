@@ -70,3 +70,16 @@ queryLlm <- function(prompt,
     })
   }
 }
+
+#' Create a cost tracking object
+#'
+#' @returns
+#' Returns an object of type `CostTracker`.
+#'
+#' @export
+createCostTracker <- function() {
+  costTracker <- new.env()
+  costTracker$amount <- 0
+  class(costTracker) <- c("CostTracker", class(costTracker))
+  return(costTracker)
+}

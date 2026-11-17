@@ -8,6 +8,7 @@ generateKeeperConceptSets(
   phenotype,
   clinicalDefinition = NULL,
   client,
+  costTracker = createCostTracker(),
   vocabConnectionDetails,
   vocabDatabaseSchema
 )
@@ -20,6 +21,8 @@ generateKeeperConceptSets(
 phenotype.}
 
 \item{client}{An LLM client created using the \code{ellmer} package.}
+
+\item{costTracker}{An object as created using \code{createCostTracker()} that keeps track of LLM costs.}
 
 \item{vocabConnectionDetails}{Connection details for a database server hosting the OHDSI Vocabulary. Should be
 created using the \link[DatabaseConnector]{createConnectionDetails} function in the
