@@ -54,7 +54,7 @@ for (testServer in testServers) {
     
     if (testServer$connectionDetails$dbms == "iris") {
       # For unknown reasons the insertion of the concept sets fails on IRIS the first time after having run 
-      # generateKeeper(). It want to convert a string (the target) column to a NUMERIC. This may be a JDBC driver bug.
+      # generateKeeper(). It wants to convert a string (the target) column to a NUMERIC. This may be a JDBC driver bug.
       # For now solving this by reconnecting:
       DatabaseConnector::disconnect(connection)
       connection <- DatabaseConnector::connect(testServer$connectionDetails)
@@ -63,13 +63,14 @@ for (testServer in testServers) {
     specConcepts <- createSensitiveCohort(
       connection = connection,
       cdmDatabaseSchema = testServer$cdmDatabaseSchema,
-      cohortDatabaseSchema = testServer$cohortDatabaseSchema,
-      cohortTable = cohortTable,
-      cohortDefinitionId = 999,
+      sensitiveCohortDatabaseSchema = testServer$cohortDatabaseSchema,
+      sensitiveCohortTable = cohortTable,
+      sensitiveCohortDefinitionId = 999,
       createCohortTable = FALSE,
       tempEmulationSchema = testServer$cohortDatabaseSchema,
       keeperConceptSets = gibConceptSets,
-      addStratificationInfo = FALSE
+      addStratificationInfo = FALSE,
+      minDoiPersons = 10
     )
     sql <- "
       SELECT COUNT(*) 
