@@ -503,7 +503,7 @@ convertKeeperToTable <- function(keeper, removePii = FALSE) {
   generateLabel <- function(conceptName, startDay, endDay, extraData, keeperTable) {
     if (keeperTable == "presentation") {
       return(paste0(conceptName, if_else(extraData == "", "", sprintf(" (%s)", extraData))))
-    } else if (keeperTable == "visitContext") {
+    } else if (keeperTable == "visits") {
       return(sprintf(
         "%s%s (%s)",
         conceptName[1],
@@ -561,7 +561,7 @@ convertKeeperToTable <- function(keeper, removePii = FALSE) {
           .data$target == "Alternative diagnoses" ~ 0,
           TRUE ~ -1
         ),
-        extraGroup = if (keeperTable %in% c("presentation", "visitContext")) .data$extraData else ""
+        extraGroup = if (keeperTable %in% c("presentation", "visits")) .data$extraData else ""
       ) |>
       group_by(.data$generatedId, .data$conceptId, .data$conceptName, .data$sortOrder, .data$extraGroup) |>
       arrange(.data$startDay) |>

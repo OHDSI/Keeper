@@ -745,9 +745,9 @@ evaluateCohortUsingStratifiedSample <- function(
 }
 
 mergeStrata <- function(stratificationInfo, minStratumSize) {
-  if (nrow(stratificationInfo) <= 1) return(stratificationInfo)
   stratificationInfo <- stratificationInfo |>
     mutate(stratumId = row_number())
+  if (nrow(stratificationInfo) <= 1) return(stratificationInfo)
   
   while(TRUE) {
     strataCounts <- stratificationInfo |>

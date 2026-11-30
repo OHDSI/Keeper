@@ -16,7 +16,7 @@ Depends:
 Imports:
   checkmate,
   dplyr,
-  SqlRender,
+  SqlRender (>= 1.20.0),
   english,
   stringr,
   jsonlite,
