@@ -111,6 +111,16 @@ cacheFolder <- "cacheQwen38_27B_splash"
 resultsFile <- "extras/KeeperEvaluation/MetricsQwen38_27B_splash.xlsx"
 options("force_unstructured" = TRUE)
 
+# Claude Sonnet 5
+client <- Helios::chat_jnj_bedrock(
+  model = "us.anthropic.claude-sonnet-5",
+  api_key = keyring::key_get("genai_bedrock_key"),
+  echo = "none"
+)
+promptSettings <- createPromptSettings()
+cacheFolder <- "cacheSonnet5"
+resultsFile <- "extras/KeeperEvaluation/MetricsSonnet5.xlsx"
+
 # Load development set -------------------------------------------------------------------------------------------------
 keeperFile <- "../keeperllmeval/KEEPER_results_all_redux.xlsx"
 keeper <- read.xlsx(keeperFile) |>

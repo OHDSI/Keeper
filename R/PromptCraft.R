@@ -89,6 +89,9 @@ createPrompt <- function(subset, settings) {
   if (nrow(subset) == 0) {
     return("No data")
   }
+  subset <- subset |>
+    mutate(extraData = if_else(is.na(.data$extraData), "", .data$extraData))
+  
   prompt <- c(
     "# Healthcare data"
   )
@@ -114,10 +117,10 @@ createPrompt <- function(subset, settings) {
     sprintf("Sex: %s", sex),
     sprintf("Observation period: day %d to day %d", observationPeriod$startDay, observationPeriod$endDay)
   )
-  if (race != "") {
+  if (!is.na(race) && race != "") {
     demographics <- c(demographics, sprintf("Race: %s", race))
   }
-  if (ethnicity != "") {
+  if (!is.na(ethnicity) && ethnicity != "") {
     demographics <- c(demographics, sprintf("Ethnicity: %s", ethnicity))
   }
   prompt <- c(prompt,
