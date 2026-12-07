@@ -162,8 +162,8 @@ reviewCases <- function(keeper,
                              costTracker = costTracker,
                              outputType = ellmer::type_object(
                                justification = ellmer::type_string(),
-                               verdict = ellmer::type_string(),
-                               certainty = ellmer::type_string(),
+                               verdict = ellmer::type_enum(values = c("Yes", "No")),
+                               certainty = ellmer::type_enum(values = c("High", "Low")),
                                day_of_onset = ellmer::type_integer()
                              ))
         },
