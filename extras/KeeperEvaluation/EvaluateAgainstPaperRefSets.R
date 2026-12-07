@@ -121,6 +121,16 @@ promptSettings <- createPromptSettings()
 cacheFolder <- "cacheSonnet5"
 resultsFile <- "extras/KeeperEvaluation/MetricsSonnet5.xlsx"
 
+# Qwen 4 35B nvfp4
+client <- ellmer::chat_ollama(
+  model = "qwen4:35b-a3b-nvfp4",
+  echo = "none"
+)
+# client$chat("What is the capital of the Netherlands?")
+promptSettings <- createPromptSettings()
+cacheFolder <- "cacheQwen4nvfp4"
+resultsFile <- "extras/KeeperEvaluation/MetricsQwen4nvfp4.xlsx"
+
 # Load development set -------------------------------------------------------------------------------------------------
 keeperFile <- "../keeperllmeval/KEEPER_results_all_redux.xlsx"
 keeper <- read.xlsx(keeperFile) |>
