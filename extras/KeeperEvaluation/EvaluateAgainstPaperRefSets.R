@@ -131,6 +131,17 @@ promptSettings <- createPromptSettings()
 cacheFolder <- "cacheQwen4nvfp4"
 resultsFile <- "extras/KeeperEvaluation/MetricsQwen4nvfp4.xlsx"
 
+# Qwen 4 35B oQ8e
+client <- chat_openai_compatible(
+  base_url = "http://localhost:8000/v1",
+  model = "mlx-community/Qwen4-35B-A3B-oQ8e-mtp",
+  credentials = function() keyring::key_get("omlx_key") 
+)
+# client$chat("What is the capital of the Netherlands?")
+promptSettings <- createPromptSettings()
+cacheFolder <- "cacheQwen4oQ8e"
+resultsFile <- "extras/KeeperEvaluation/MetricsQwen4oQ8e.xlsx"
+
 # Load development set -------------------------------------------------------------------------------------------------
 keeperFile <- "../keeperllmeval/KEEPER_results_all_redux.xlsx"
 keeper <- read.xlsx(keeperFile) |>
