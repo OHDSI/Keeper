@@ -121,6 +121,18 @@ promptSettings <- createPromptSettings()
 cacheFolder <- "cacheSonnet5"
 resultsFile <- "extras/KeeperEvaluation/MetricsSonnet5.xlsx"
 
+# GPT-6.1-Sol - Default reasoning effort
+client <- chat_azure_openai(
+  endpoint = keyring::key_get("genai_gpt5_endpoint"),
+  api_version = "2025-03-01-preview",
+  model = "gpt-6.1-sol",
+  credentials = function() keyring::key_get("genai_api_gpt5_key"),
+  echo = "none"
+)
+promptSettings <- createPromptSettings()
+cacheFolder <- "cacheGpt61Sol"
+resultsFile <- "extras/KeeperEvaluation/MetricsGpt61Sol.xlsx"
+
 # Load development set -------------------------------------------------------------------------------------------------
 keeperFile <- "../keeperllmeval/KEEPER_results_all_redux.xlsx"
 keeper <- read.xlsx(keeperFile) |>
