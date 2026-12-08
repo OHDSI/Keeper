@@ -154,6 +154,15 @@ promptSettings <- createPromptSettings()
 cacheFolder <- "cacheQwen4oQ8e"
 resultsFile <- "extras/KeeperEvaluation/MetricsQwen4oQ8e.xlsx"
 
+# Gemini-3.8-flash
+client <- Helios::chat_jnj_gemini(
+  model = "gemini-3.8-flash",
+  credentials = function() keyring::key_get("genai_gemini_key")
+)
+promptSettings <- createPromptSettings()
+cacheFolder <- "cacheGemini38Flash"
+resultsFile <- "extras/KeeperEvaluation/MetricsGemini38Flash.xlsx"
+
 # Load development set -------------------------------------------------------------------------------------------------
 keeperFile <- "../keeperllmeval/KEEPER_results_all_redux.xlsx"
 keeper <- read.xlsx(keeperFile) |>
