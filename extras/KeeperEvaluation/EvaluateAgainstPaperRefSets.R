@@ -163,6 +163,16 @@ promptSettings <- createPromptSettings()
 cacheFolder <- "cacheGemini38Flash"
 resultsFile <- "extras/KeeperEvaluation/MetricsGemini38Flash.xlsx"
 
+# MedGemma 2 (26B 8 bit)
+client <- chat_openai_compatible(
+  base_url = "http://localhost:8000/v1",
+  model = "medgemma-2-26B-A4B-it-MLX-8bit",
+  credentials = function() keyring::key_get("omlx_key") 
+)
+promptSettings <- createPromptSettings()
+cacheFolder <- "cacheMedGemma2"
+resultsFile <- "extras/KeeperEvaluation/MetricsMedGemma2.xlsx"
+
 # Load development set -------------------------------------------------------------------------------------------------
 keeperFile <- "../keeperllmeval/KEEPER_results_all_redux.xlsx"
 keeper <- read.xlsx(keeperFile) |>
