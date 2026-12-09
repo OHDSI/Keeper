@@ -560,6 +560,7 @@ uploadReferenceCohortUsingStratifiedSample <- function(connectionDetails = NULL,
     reference_cohort_database_schema = referenceCohortDatabaseSchema,
     reference_sensitive_cohort_table = referenceCohortTableNames$referenceSensitiveCohortTable,
     reference_cohort_definition_id = referenceCohortDefinitionId,
+    tempEmulationSchema = tempEmulationSchema,
     reportOverallTime = TRUE,
     progressBar = TRUE
   )

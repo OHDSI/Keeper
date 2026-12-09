@@ -613,6 +613,7 @@ uploadReferenceCohort <- function(connectionDetails = NULL,
     reference_cohort_table = referenceCohortTableNames$referenceCohortTable,
     reference_cohort_metadata_table = referenceCohortTableNames$referenceCohortMetadataTable,
     reference_cohort_definition_id = referenceCohortDefinitionId,
+    tempEmulationSchema = tempEmulationSchema,
     reportOverallTime = FALSE,
     progressBar = FALSE
   )
