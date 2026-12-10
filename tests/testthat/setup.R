@@ -190,17 +190,18 @@ if (.Platform$OS.type != "windows" || Sys.getenv("CDM5_POSTGRESQL_SERVER") == ""
   }
   
   # InterSystems IRIS -----------------------------------------------------------------
-  if (Sys.getenv("CDM_IRIS_CONNECTION_STRING") != "") {
-    testServers[[length(testServers) + 1]] <- list(
-      connectionDetails = details <- createConnectionDetails(
-        dbms = "iris",
-        user = Sys.getenv("CDM_IRIS_USER"),
-        password = URLdecode(Sys.getenv("CDM_IRIS_PASSWORD")),
-        connectionString = Sys.getenv("CDM_IRIS_CONNECTION_STRING")
-      ),
-      NULL,
-      cdmDatabaseSchema = Sys.getenv("CDM_IRIS_CDM_SCHEMA"),
-      cohortDatabaseSchema = Sys.getenv("CDM_IRIS_OHDSI_SCHEMA")
-    )
-  }
+  # Disabling until license has been renewed (or IRIS support dropped)
+  # if (Sys.getenv("CDM_IRIS_CONNECTION_STRING") != "") {
+  #   testServers[[length(testServers) + 1]] <- list(
+  #     connectionDetails = details <- createConnectionDetails(
+  #       dbms = "iris",
+  #       user = Sys.getenv("CDM_IRIS_USER"),
+  #       password = URLdecode(Sys.getenv("CDM_IRIS_PASSWORD")),
+  #       connectionString = Sys.getenv("CDM_IRIS_CONNECTION_STRING")
+  #     ),
+  #     NULL,
+  #     cdmDatabaseSchema = Sys.getenv("CDM_IRIS_CDM_SCHEMA"),
+  #     cohortDatabaseSchema = Sys.getenv("CDM_IRIS_OHDSI_SCHEMA")
+  #   )
+  # }
 }

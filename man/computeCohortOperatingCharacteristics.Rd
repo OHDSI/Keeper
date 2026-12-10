@@ -46,7 +46,7 @@ be created using [createReferenceCohortTableNames())].
 
 \item{type}{If \code{type = "incident"}, phenotypes are evaluated to also get the right cohort
 start date. If \code{type = "prevalent"}, the evaluation only asks whether the
-phentype correctly classified a person as case or non-case.}
+phenotype correctly classified a person as case or non-case.}
 
 \item{washoutPeriod}{The minimum required continuous observation time prior to index date for a
 person to be included in the cohort. People with a cohort start date within

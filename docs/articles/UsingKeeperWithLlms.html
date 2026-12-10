@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">Keeper</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.2.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.0</span>
       </span>
     </div>
 
@@ -62,7 +62,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/Keeper/" class="external-link">
@@ -87,7 +87,7 @@
                         <h4 data-toc-skip class="author">Martijn
 Schuemie</h4>
             
-            <h4 data-toc-skip class="date">2026-09-22</h4>
+            <h4 data-toc-skip class="date">2026-12-10</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/Keeper/blob/HEAD/vignettes/UsingKeeperWithLlms.Rmd" class="external-link"><code>vignettes/UsingKeeperWithLlms.Rmd</code></a></small>
       <div class="hidden name"><code>UsingKeeperWithLlms.Rmd</code></div>
@@ -148,7 +148,7 @@ across various providers, refer to the <a href="https://ellmer.tidyverse.org" cl
 documentation</a>.</p>
 <p><strong>Model Requirements:</strong> The selected LLM must be capable
 of advanced reasoning and producing structured outputs. In our testing,
-OpenAI’s GPT-o3 yielded the best results.</p>
+Google’s Gemini 3.8 Flash yielded the best results.</p>
 </div>
 <div class="section level3">
 <h3 id="executing-the-review">2. Executing the Review<a class="anchor" aria-label="anchor" href="#executing-the-review"></a>
@@ -259,92 +259,86 @@ overwriting the simpler cohort (ID 1) we created in the previous
 vignette.</p>
 </div>
 <div class="section level3">
-<h3 id="running-keeper-on-the-hsc">2. Running Keeper on the HSC<a class="anchor" aria-label="anchor" href="#running-keeper-on-the-hsc"></a>
+<h3 id="reviewing-a-stratified-sample-of-the-hsc">2. Reviewing a stratified sample of the HSC<a class="anchor" aria-label="anchor" href="#reviewing-a-stratified-sample-of-the-hsc"></a>
 </h3>
-<p>Next, we extract the patient profiles for our new sensitive
-cohort:</p>
+<p>Rather than choosing a fixed sample size, we can use stratified
+sampling to estimate the sample size needed for the desired precision
+and number of true cases. The function creates strata from the
+<code>doi_bin</code> and <code>category_bin</code> values in the HSC,
+reviews an initial sample from each stratum, and then uses Neyman
+allocation to select any additional profiles needed.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">keeperHsc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/generateKeeper.html">generateKeeper</a></span><span class="op">(</span></span>
-<span>  connectionDetails <span class="op">=</span> <span class="va">connectionDetails</span>,</span>
-<span>  cohortDatabaseSchema <span class="op">=</span> <span class="va">cohortDatabaseSchema</span>,</span>
-<span>  cdmDatabaseSchema <span class="op">=</span> <span class="va">cdmDatabaseSchema</span>,</span>
-<span>  cohortTable <span class="op">=</span> <span class="va">cohortTable</span>,</span>
-<span>  cohortDefinitionId <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>  sampleSize <span class="op">=</span> <span class="fl">10000</span>,</span>
-<span>  phenotypeName <span class="op">=</span> <span class="st">"Type I Diabetes Mellitus (T1DM)"</span>,</span>
-<span>  keeperConceptSets <span class="op">=</span> <span class="va">conceptSets</span>,</span>
-<span>  removePii <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><strong>Important considerations:</strong> * <strong>Sample
-Size:</strong> We sample 10,000 persons to guarantee enough true
-positive cases for robust PPV and sensitivity calculations. *
-<strong>PII Handling:</strong> We set <code>removePii = FALSE</code> so
-that the resulting LLM adjudications can be joined accurately with
-specific target cohorts later during evaluation.</p>
-</div>
-<div class="section level3">
-<h3 id="adjudicating-the-hsc-via-llm">3. Adjudicating the HSC via LLM<a class="anchor" aria-label="anchor" href="#adjudicating-the-hsc-via-llm"></a>
-</h3>
-<p>We now send all 10,000 sampled profiles to the LLM for review.</p>
-<blockquote>
-<p><strong>Cost Warning:</strong> Adjudicating a dataset of this size
-can incur significant API costs. For example, using our preferred model
-(GPT-o3) to review 10,000 cases typically costs between $60 and $80.</p>
-</blockquote>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">promptSettings</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/createPromptSettings.html">createPromptSettings</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">llmReviewsHsc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reviewCases.html">reviewCases</a></span><span class="op">(</span></span>
-<span>  keeper <span class="op">=</span> <span class="va">keeperHsc</span>,</span>
+<span><span class="va">stratifiedReviews</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reviewCasesUsingStratifiedSampling.html">reviewCasesUsingStratifiedSampling</a></span><span class="op">(</span></span>
+<span>  connectionDetails <span class="op">=</span> <span class="va">connectionDetails</span>,</span>
+<span>  cdmDatabaseSchema <span class="op">=</span> <span class="va">cdmDatabaseSchema</span>,</span>
+<span>  tempEmulationSchema <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"sqlRenderTempEmulationSchema"</span><span class="op">)</span>,</span>
+<span>  sensitiveCohortDatabaseSchema <span class="op">=</span> <span class="va">cohortDatabaseSchema</span>,</span>
+<span>  sensitiveCohortTable <span class="op">=</span> <span class="va">cohortTable</span>,</span>
+<span>  sensitiveCohortDefinitionId <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>  phase1SampleSize <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  targetRelativeError <span class="op">=</span> <span class="fl">0.10</span>,</span>
+<span>  targetTrueCases <span class="op">=</span> <span class="fl">150</span>,</span>
+<span>  keeperConceptSets <span class="op">=</span> <span class="va">conceptSets</span>,</span>
 <span>  settings <span class="op">=</span> <span class="va">promptSettings</span>,</span>
+<span>  phenotypeName <span class="op">=</span> <span class="st">"Type I Diabetes Mellitus (T1DM)"</span>,</span>
 <span>  client <span class="op">=</span> <span class="va">client</span>,</span>
 <span>  cacheFolder <span class="op">=</span> <span class="st">"cacheVignetteHsc"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Once complete, this dataset becomes our <em>Reference
-Cohort</em>.</p>
+<p>The result contains the LLM reviews, the mapping from HSC bins to
+strata, and the total LLM cost. The review function uses
+<code>removePii = FALSE</code> internally so the reviewed persons can be
+joined to the target cohort during evaluation. Because the reviews are
+cached, an interrupted run can be resumed by calling the function again
+with the same <code>cacheFolder</code>.</p>
 </div>
 <div class="section level3">
-<h3 id="storing-the-reference-cohort">4. Storing the Reference Cohort<a class="anchor" aria-label="anchor" href="#storing-the-reference-cohort"></a>
+<h3 id="storing-the-stratified-reference-cohort">3. Storing the stratified reference cohort<a class="anchor" aria-label="anchor" href="#storing-the-stratified-reference-cohort"></a>
 </h3>
-<p>To use the reference cohort across different analyses, we upload it
-back to our database server:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p>To use the reference cohort across different analyses, we upload the
+reviews and the stratification mapping to the database server:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">referenceCohortDatabaseSchema</span> <span class="op">&lt;-</span> <span class="st">"cdm"</span></span>
 <span><span class="va">referenceCohortTable</span> <span class="op">&lt;-</span> <span class="st">"reference_cohort"</span></span>
+<span><span class="va">referenceCohortTableNames</span> <span class="op">&lt;-</span> <span class="fu">createReferenceCohortTableNamesUsingStratifiedSample</span><span class="op">(</span><span class="va">referenceCohortTable</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/uploadReferenceCohort.html">uploadReferenceCohort</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/uploadReferenceCohortUsingStratifiedSample.html">uploadReferenceCohortUsingStratifiedSample</a></span><span class="op">(</span></span>
 <span>  connectionDetails <span class="op">=</span> <span class="va">connectionDetails</span>,</span>
+<span>  tempEmulationSchema <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"sqlRenderTempEmulationSchema"</span><span class="op">)</span>,</span>
+<span>  sensitiveCohortDatabaseSchema <span class="op">=</span> <span class="va">cohortDatabaseSchema</span>,</span>
+<span>  sensitiveCohortTable <span class="op">=</span> <span class="va">cohortTable</span>,</span>
+<span>  sensitiveCohortDefinitionId <span class="op">=</span> <span class="fl">2</span>,</span>
 <span>  referenceCohortDatabaseSchema <span class="op">=</span> <span class="va">referenceCohortDatabaseSchema</span>,</span>
-<span>  referenceCohortTableNames <span class="op">=</span> <span class="fu"><a href="../reference/createReferenceCohortTableNames.html">createReferenceCohortTableNames</a></span><span class="op">(</span><span class="va">referenceCohortTable</span><span class="op">)</span>,</span>
+<span>  referenceCohortTableNames <span class="op">=</span> <span class="va">referenceCohortTableNames</span>,</span>
 <span>  referenceCohortDefinitionId <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  createReferenceCohortTables <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  reviews <span class="op">=</span> <span class="va">llmReviewsHsc</span></span>
+<span>  stratifiedReviews <span class="op">=</span> <span class="va">stratifiedReviews</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Setting <code>createReferenceCohortTables = TRUE</code> generates two
-tables (<code>reference_cohort</code> and
-<code>reference_cohort_metadata</code>). We also assign a
-<code>referenceCohortDefinitionId</code> of <code>1</code> to uniquely
-identify it for future comparisons.</p>
+<p>Setting <code>createReferenceCohortTables = TRUE</code> generates the
+reference cohort, metadata, and stratified sensitive cohort tables. We
+assign a <code>referenceCohortDefinitionId</code> of <code>1</code> to
+uniquely identify the reference cohort for future comparisons.</p>
 </div>
 <div class="section level3">
-<h3 id="evaluating-target-cohorts">5. Evaluating Target Cohorts<a class="anchor" aria-label="anchor" href="#evaluating-target-cohorts"></a>
+<h3 id="evaluating-target-cohorts">4. Evaluating Target Cohorts<a class="anchor" aria-label="anchor" href="#evaluating-target-cohorts"></a>
 </h3>
 <p>With our reference cohort safely stored in the database, evaluating
 any standard T1DM cohort is highly efficient. Let’s evaluate the simple
 target cohort (<code>cohortDefinitionId = 1</code>) from the previous
 vignette:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">metrics</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/computeCohortOperatingCharacteristics.html">computeCohortOperatingCharacteristics</a></span><span class="op">(</span></span>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">metrics</span> <span class="op">&lt;-</span> <span class="fu">evaluateCohortUsingStratifiedSample</span><span class="op">(</span></span>
 <span>  connectionDetails <span class="op">=</span> <span class="va">connectionDetails</span>,</span>
 <span>  cohortDatabaseSchema <span class="op">=</span> <span class="va">cohortDatabaseSchema</span>,</span>
 <span>  cohortTable <span class="op">=</span> <span class="va">cohortTable</span>,</span>
 <span>  cohortDefinitionId <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  referenceCohortDatabaseSchema <span class="op">=</span> <span class="va">referenceCohortDatabaseSchema</span>,</span>
-<span>  referenceCohortTableNames <span class="op">=</span> <span class="fu"><a href="../reference/createReferenceCohortTableNames.html">createReferenceCohortTableNames</a></span><span class="op">(</span><span class="va">referenceCohortTable</span><span class="op">)</span>,</span>
+<span>  referenceCohortTableNames <span class="op">=</span> <span class="va">referenceCohortTableNames</span>,</span>
 <span>  referenceCohortDefinitionId <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Finally, we can view the computed performance metrics (such as
 sensitivity, specificity, and PPV) for our target cohort:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">metrics</span></span></code></pre></div>
 <pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 21</span></span></span>
 <span><span class="co">##   certainty    tp    fp    tn    fn sensitivity sensitivityLb sensitivityUb</span></span>

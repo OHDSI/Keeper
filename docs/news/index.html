@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">Keeper</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.2.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.0</span>
       </span>
     </div>
 
@@ -42,7 +42,7 @@
   <a href="../news/index.html">Changelog</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/Keeper/" class="external-link">
@@ -64,6 +64,18 @@
     </div>
 
     <div class="section level2">
+<h2 class="page-header" data-toc-text="2.3.0" id="keeper-230">Keeper 2.3.0<a class="anchor" aria-label="anchor" href="#keeper-230"></a></h2>
+<p>Changes:</p>
+<ol style="list-style-type: decimal"><li><p>Added <code><a href="../reference/reviewCasesUsingStratifiedSampling.html">reviewCasesUsingStratifiedSampling()</a></code> and accompanying functions to create reference cohorts using stratified sampling. This greatly reduces the number of profiles to review.</p></li>
+<li><p>Deprecated <code><a href="../reference/computeCohortOperatingCharacteristics.html">computeCohortOperatingCharacteristics()</a></code> and added <code><a href="../reference/evaluateCohortUsingReferenceCohort.html">evaluateCohortUsingReferenceCohort()</a></code>. The latter automatically detects whether stratified sampling was used, and applies the appropriate statistics.</p></li>
+<li><p>Now also looking in the <code>observation</code> table for disease of interest and hypernym concepts (in both patient profiles and when constructing the sensitive cohort).</p></li>
+<li><p>Argument names for the sensitive and reference cohorts are renamed to be explicit (e.g. to <code>sentiveCohortTable</code> and <code>referenceCohortTable</code>).</p></li>
+<li><p>Added separate <code><a href="../reference/createSensitiveCohortTable.html">createSensitiveCohortTable()</a></code> and <code><a href="../reference/createReferenceCohortTables.html">createReferenceCohortTables()</a></code> functions.</p></li>
+</ol><p>Bugfixes:</p>
+<ol style="list-style-type: decimal"><li><p>Allowing skipping patient profiles that trigger AI content filters.</p></li>
+<li><p>Fixed running Keeper from a temp cohort table.</p></li>
+</ol></div>
+    <div class="section level2">
 <h2 class="page-header" data-toc-text="2.2.0" id="keeper-220">Keeper 2.2.0<a class="anchor" aria-label="anchor" href="#keeper-220"></a></h2>
 <p>Changes:</p>
 <ol style="list-style-type: decimal"><li><p>Adding optional <code>clinicalDefinition</code> argument to <code><a href="../reference/reviewCases.html">reviewCases()</a></code> and <code><a href="../reference/generateKeeperConceptSets.html">generateKeeperConceptSets()</a></code>, allowing users to provide more detail on the phenotype.</p></li>
@@ -82,7 +94,7 @@
 <ol style="list-style-type: decimal"><li><p>Fixed errors on SQL Server, IRIS, BigQuery.</p></li>
 <li><p>Fixed bug in Shiny app where index day was copied from one person to another.</p></li>
 <li><p>Fixed parsing errors for some local LLMs that don’t support structured output.</p></li>
-</ol><p>Added unit tests for all supported database platforms. &gt;&gt;&gt;&gt;&gt;&gt;&gt; d27a4d54274cd5c8763f76b34ace5d2fdd1e975b</p>
+</ol><p>Added unit tests for all supported database platforms.</p>
 </div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="2.1.2" id="keeper-212">Keeper 2.1.2<a class="anchor" aria-label="anchor" href="#keeper-212"></a></h2>
@@ -104,6 +116,7 @@
 <li><p>The <code><a href="../reference/computeCohortOperatingCharacteristics.html">computeCohortOperatingCharacteristics()</a></code> now handles recurrent cohorts.</p></li>
 <li><p>Added observations to the presentation category.</p></li>
 <li><p>Switched from <code>condition_era</code> to <code>condition_occurrence</code>.</p></li>
+<li><p><code><a href="../reference/generateKeeperConceptSets.html">generateKeeperConceptSets()</a></code> now uses the Hecate Phoebe bulk endpoint to reduce request volume when adding related concepts.</p></li>
 </ol><p>Bug fixes:</p>
 <ol style="list-style-type: decimal"><li><p>Added missing ‘phenotype’ field to the metadata table in <code><a href="../reference/uploadReferenceCohort.html">uploadReferenceCohort()</a></code>.</p></li>
 <li><p>Fixed error in Shiny app when two standard concepts have the same name.</p></li>

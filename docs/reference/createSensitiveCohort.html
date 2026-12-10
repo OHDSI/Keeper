@@ -9,7 +9,8 @@ on the first occurrence.
 
 
 Highly specific concepts are concepts where at least 10% of those who have that concept also have a condition concept
-for the disease of interest."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
+for the disease of interest.
+Throws an error of class NoPersonsWithDoiError when there are no persons having the disease of interest in the data."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
 <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
 <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
 <![endif]--></head><body data-spy="scroll" data-target="#toc">
@@ -27,7 +28,7 @@ for the disease of interest."><!-- mathjax --><script src="https://cdnjs.cloudfl
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">Keeper</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.2.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.0</span>
       </span>
     </div>
 
@@ -52,7 +53,7 @@ for the disease of interest."><!-- mathjax --><script src="https://cdnjs.cloudfl
   <a href="../news/index.html">Changelog</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/Keeper/" class="external-link">
@@ -83,6 +84,7 @@ consequence, specificity inside the cohort is likely low.</p>
 on the first occurrence.</p></li>
 </ol><p>Highly specific concepts are concepts where at least 10% of those who have that concept also have a condition concept
 for the disease of interest.</p>
+<p>Throws an error of class <code>NoPersonsWithDoiError</code> when there are no persons having the disease of interest in the data.</p>
     </div>
 
     <div id="ref-usage">
@@ -91,12 +93,13 @@ for the disease of interest.</p>
 <span>  connection <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">cdmDatabaseSchema</span>,</span>
 <span>  tempEmulationSchema <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"sqlRenderTempEmulationSchema"</span><span class="op">)</span>,</span>
-<span>  <span class="va">cohortDatabaseSchema</span>,</span>
-<span>  <span class="va">cohortTable</span>,</span>
+<span>  <span class="va">sensitiveCohortDatabaseSchema</span>,</span>
+<span>  <span class="va">sensitiveCohortTable</span>,</span>
 <span>  createCohortTable <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  <span class="va">cohortDefinitionId</span>,</span>
+<span>  <span class="va">sensitiveCohortDefinitionId</span>,</span>
 <span>  <span class="va">keeperConceptSets</span>,</span>
-<span>  minDoiPersons <span class="op">=</span> <span class="fl">100</span></span>
+<span>  minDoiPersons <span class="op">=</span> <span class="fl">100</span>,</span>
+<span>  addStratificationInfo <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -129,12 +132,12 @@ emulate temp tables, provide a schema with write privileges where temp tables
 can be created.</p></dd>
 
 
-<dt id="arg-cohortdatabaseschema">cohortDatabaseSchema<a class="anchor" aria-label="anchor" href="#arg-cohortdatabaseschema"></a></dt>
+<dt id="arg-sensitivecohortdatabaseschema">sensitiveCohortDatabaseSchema<a class="anchor" aria-label="anchor" href="#arg-sensitivecohortdatabaseschema"></a></dt>
 <dd><p>The name of the database schema that is the location where the
 cohort will be stored.</p></dd>
 
 
-<dt id="arg-cohorttable">cohortTable<a class="anchor" aria-label="anchor" href="#arg-cohorttable"></a></dt>
+<dt id="arg-sensitivecohorttable">sensitiveCohortTable<a class="anchor" aria-label="anchor" href="#arg-sensitivecohorttable"></a></dt>
 <dd><p>The table name where the cohort will be stored.</p></dd>
 
 
@@ -143,7 +146,7 @@ cohort will be stored.</p></dd>
 deleted.</p></dd>
 
 
-<dt id="arg-cohortdefinitionid">cohortDefinitionId<a class="anchor" aria-label="anchor" href="#arg-cohortdefinitionid"></a></dt>
+<dt id="arg-sensitivecohortdefinitionid">sensitiveCohortDefinitionId<a class="anchor" aria-label="anchor" href="#arg-sensitivecohortdefinitionid"></a></dt>
 <dd><p>The cohort definition ID that will be used for the cohort.</p></dd>
 
 
@@ -154,8 +157,13 @@ deleted.</p></dd>
 
 <dt id="arg-mindoipersons">minDoiPersons<a class="anchor" aria-label="anchor" href="#arg-mindoipersons"></a></dt>
 <dd><p>Minimum number of persons with DoI concepts. If the count is lower and the
-<code>keeperConceptSets</code> has a 'hypernym' category that is used instead. Else, an error
-is thrown.</p></dd>
+<code>keeperConceptSets</code> has a 'hypernym' category that is used instead. Else, an
+error is thrown.</p></dd>
+
+
+<dt id="arg-addstratificationinfo">addStratificationInfo<a class="anchor" aria-label="anchor" href="#arg-addstratificationinfo"></a></dt>
+<dd><p>Add columns to the cohort table that can be used for stratified sampling?
+Generating the stratification information will take more time.</p></dd>
 
 </dl></div>
     <div id="value">

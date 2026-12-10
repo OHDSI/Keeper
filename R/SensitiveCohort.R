@@ -639,7 +639,7 @@ uploadReferenceCohort <- function(connectionDetails = NULL,
 #' @param referenceCohortDefinitionId    The cohort definition ID of the reference cohort.
 #' @param type                           If `type = "incident"`, phenotypes are evaluated to also get the right cohort
 #'                                       start date. If `type = "prevalent"`, the evaluation only asks whether the 
-#'                                       phentype correctly classified a person as case or non-case.
+#'                                       phenotype correctly classified a person as case or non-case.
 #' @param washoutPeriod                  The minimum required continuous observation time prior to index date for a 
 #'                                       person to be included in the cohort. People with a cohort start date within
 #'                                       the washout period will be removed before computing performance metrics.

@@ -17,7 +17,7 @@ Bugfixes:
 
 1. Allowing skipping patient profiles that trigger AI content filters.
 
-2. Fixed running Keeper from a temp cohor table.
+2. Fixed running Keeper from a temp cohort table.
 
 
 Keeper 2.2.0

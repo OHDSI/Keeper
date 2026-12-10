@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">Keeper</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.2.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.0</span>
       </span>
     </div>
 
@@ -42,7 +42,7 @@
   <a href="../news/index.html">Changelog</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/Keeper/" class="external-link">
@@ -75,6 +75,14 @@
         </td>
         <td><p>Convert Keeper profiles to a table</p></td>
       </tr><tr><td>
+          <p><code><a href="createCostTracker.html">createCostTracker()</a></code> </p>
+        </td>
+        <td><p>Create a cost tracking object</p></td>
+      </tr><tr><td>
+          <p><code><a href="createPrompt.html">createPrompt()</a></code> </p>
+        </td>
+        <td><p>Create a patient profile prompt</p></td>
+      </tr><tr><td>
           <p><code><a href="createPromptSettings.html">createPromptSettings()</a></code> </p>
         </td>
         <td><p>Create settings for generating prompts</p></td>
@@ -83,9 +91,21 @@
         </td>
         <td><p>Create reference cohort table names</p></td>
       </tr><tr><td>
+          <p><code><a href="createReferenceCohortTables.html">createReferenceCohortTables()</a></code> </p>
+        </td>
+        <td><p>Create the reference cohort tables</p></td>
+      </tr><tr><td>
           <p><code><a href="createSensitiveCohort.html">createSensitiveCohort()</a></code> </p>
         </td>
         <td><p>Create a highly-sensitive cohort for a phenotype</p></td>
+      </tr><tr><td>
+          <p><code><a href="createSensitiveCohortTable.html">createSensitiveCohortTable()</a></code> </p>
+        </td>
+        <td><p>Create the sensitive cohort table</p></td>
+      </tr><tr><td>
+          <p><code><a href="evaluateCohortUsingReferenceCohort.html">evaluateCohortUsingReferenceCohort()</a></code> </p>
+        </td>
+        <td><p>Evaluate a cohort when using stratified sampling</p></td>
       </tr><tr><td>
           <p><code><a href="generateKeeper.html">generateKeeper()</a></code> </p>
         </td>
@@ -99,13 +119,25 @@
         </td>
         <td><p>Launch the reviewer Shiny app</p></td>
       </tr><tr><td>
+          <p><code><a href="listReferenceCohorts.html">listReferenceCohorts()</a></code> </p>
+        </td>
+        <td><p>List the reference cohorts in the database</p></td>
+      </tr><tr><td>
           <p><code><a href="reviewCases.html">reviewCases()</a></code> </p>
         </td>
         <td><p>Review Keeper profiles using an LLM</p></td>
       </tr><tr><td>
+          <p><code><a href="reviewCasesUsingStratifiedSampling.html">reviewCasesUsingStratifiedSampling()</a></code> </p>
+        </td>
+        <td><p>Review Keeper profiles using an LLM and stratified sampling</p></td>
+      </tr><tr><td>
           <p><code><a href="uploadReferenceCohort.html">uploadReferenceCohort()</a></code> </p>
         </td>
         <td><p>Upload a reference cohort</p></td>
+      </tr><tr><td>
+          <p><code><a href="uploadReferenceCohortUsingStratifiedSample.html">uploadReferenceCohortUsingStratifiedSample()</a></code> </p>
+        </td>
+        <td><p>Upload a reference cohort when using stratified sampling</p></td>
       </tr></tbody></table></div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">

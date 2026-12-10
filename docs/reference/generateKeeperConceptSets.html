@@ -19,7 +19,7 @@ condition."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">Keeper</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.2.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">2.3.0</span>
       </span>
     </div>
 
@@ -44,7 +44,7 @@ condition."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/
   <a href="../news/index.html">Changelog</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"><li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/Keeper/" class="external-link">
@@ -77,6 +77,7 @@ condition.</p>
 <span>  <span class="va">phenotype</span>,</span>
 <span>  clinicalDefinition <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">client</span>,</span>
+<span>  costTracker <span class="op">=</span> <span class="fu"><a href="createCostTracker.html">createCostTracker</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="va">vocabConnectionDetails</span>,</span>
 <span>  <span class="va">vocabDatabaseSchema</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -98,6 +99,10 @@ phenotype.</p></dd>
 
 <dt id="arg-client">client<a class="anchor" aria-label="anchor" href="#arg-client"></a></dt>
 <dd><p>An LLM client created using the <code>ellmer</code> package.</p></dd>
+
+
+<dt id="arg-costtracker">costTracker<a class="anchor" aria-label="anchor" href="#arg-costtracker"></a></dt>
+<dd><p>An object as created using <code><a href="createCostTracker.html">createCostTracker()</a></code> that keeps track of LLM costs.</p></dd>
 
 
 <dt id="arg-vocabconnectiondetails">vocabConnectionDetails<a class="anchor" aria-label="anchor" href="#arg-vocabconnectiondetails"></a></dt>

@@ -54,7 +54,7 @@ client <- chat_openai()
 
 *Note:* This requires the `OPENAI_API_KEY` environmental variable to be set. For detailed connection instructions across various providers, refer to the [ellmer package documentation](https://ellmer.tidyverse.org). 
 
-**Model Requirements:** The selected LLM must be capable of advanced reasoning and producing structured outputs. In our testing, OpenAI's GPT-o3 yielded the best results.
+**Model Requirements:** The selected LLM must be capable of advanced reasoning and producing structured outputs. In our testing, Google's Gemini 3.8 Flash yielded the best results.
 
 ## 2. Executing the Review
 
